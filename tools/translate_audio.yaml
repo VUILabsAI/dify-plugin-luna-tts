@@ -1,0 +1,66 @@
+identity:
+  name: translate_audio
+  author: vuilabsai
+  label:
+    en_US: Translate audio
+    zh_Hans: 翻译语音
+description:
+  human:
+    en_US: Translate an uploaded WAV recording into text and optional WAV audio.
+    zh_Hans: 将上传的 WAV 录音翻译成译文，可同时输出 WAV 译音。
+  llm: Translate a Dify-uploaded WAV recording into another language.
+parameters:
+  - name: recording
+    type: file
+    required: true
+    label:
+      en_US: WAV recording
+      zh_Hans: WAV 录音
+    human_description:
+      en_US: Upload a PCM16 WAV up to 30 seconds and 6 MiB through Dify.
+      zh_Hans: 通过 Dify 上传最长 30 秒、最大 6 MiB 的 PCM16 WAV。
+    llm_description: A Dify-uploaded PCM16 WAV recording, up to 30 seconds.
+    form: llm
+  - name: source_language
+    type: dynamic-select
+    form: form
+    required: true
+    default: zh
+    label:
+      en_US: Source language
+      zh_Hans: 源语言
+    human_description:
+      en_US: The language spoken in the recording.
+      zh_Hans: 原始录音所使用的语言。
+  - name: target_language
+    type: dynamic-select
+    form: form
+    required: true
+    default: en
+    label:
+      en_US: Target language
+      zh_Hans: 目标语言
+    human_description:
+      en_US: The language to translate into.
+      zh_Hans: 译文和译音所使用的语言。
+  - name: voice_id
+    type: dynamic-select
+    form: form
+    required: true
+    label:
+      en_US: Translated voice
+      zh_Hans: 译音音色
+    human_description:
+      en_US: Choose a preset voice for the target language, or choose Text only.
+      zh_Hans: 选择适合目标语言的预置音色，或选择仅译文。
+output_schema:
+  type: object
+  properties:
+    request_id:
+      type: string
+    audio_status:
+      type: string
+      enum: [complete, unavailable, not_requested]
+extra:
+  python:
+    source: tools/translate_audio.py

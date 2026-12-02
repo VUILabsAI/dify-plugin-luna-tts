@@ -74,13 +74,7 @@ def validate_text(value: object) -> str:
 
 
 def list_system_voices() -> dict[str, tuple[str, str]]:
-    _, content = _request(
-        "GET",
-        API_ORIGIN + "/api/tts/v1/voice/config",
-        timeout=8,
-        params={"model_id": MODEL_ID},
-    )
-    result = _parse_json(content)
+    result = get_json("/api/tts/v1/voice/config", params={"model_id": MODEL_ID})
     if result.get("succeed") is not True:
         raise LunaAPIError("The VUI Labs system voice directory is unavailable.")
 
@@ -104,6 +98,17 @@ def list_system_voices() -> dict[str, tuple[str, str]]:
     if not voices:
         raise LunaAPIError("No Luna-TTS 1.5 system voices are available.")
     return voices
+
+
+def get_json(path: str, *, params: dict, api_key: str | None = None) -> dict:
+    _, content = _request(
+        "GET",
+        API_ORIGIN + path,
+        timeout=8,
+        params=params,
+        headers={"X-API-Key": api_key} if api_key else {},
+    )
+    return _parse_json(content)
 
 
 def synthesize(api_key: str, speech_text: str, voice_id: str) -> bytes:

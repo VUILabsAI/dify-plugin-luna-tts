@@ -2,27 +2,38 @@ identity:
   author: vuilabsai
   name: luna_tts
   label:
-    en_US: Luna-TTS by VUI Labs
-    zh_Hans: 宇生月伴 Luna-TTS
+    en_US: Luna-TTS and Translator by VUI Labs
+    zh_Hans: 宇生月伴 Luna-TTS 与同传
   description:
-    en_US: Convert text to WAV audio using Luna-TTS 1.5 system voices.
-    zh_Hans: 使用 Luna-TTS 1.5 系统音色将文本转换为 WAV 音频。
+    en_US: Generate speech using Luna-TTS 1.5 or translate recordings using Luna Translator.
+    zh_Hans: 使用 Luna-TTS 1.5 生成语音，或使用 Luna Translator 翻译录音。
   icon: icon.svg
   tags:
     - productivity
 credentials_for_provider:
   api_key:
     type: secret-input
-    required: true
+    required: false
     label:
-      en_US: VUI Labs China API key
-      zh_Hans: 宇生月伴中国区 API Key
+      en_US: VUI Labs China TTS API key
+      zh_Hans: 宇生月伴中国区 TTS API Key
     help:
       en_US: Use a China-region project key. Dify checks it with a brief synthesis request that can consume API credits.
       zh_Hans: 请使用中国区项目密钥。保存时 Dify 会发起一次短文本合成验证，可能消耗 API 额度。
     url: https://doc.vuilabs.cn/guides/quickstart/
+  interpretation_api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: VUI Labs China interpretation API key
+      zh_Hans: 宇生月伴中国区同传 API Key
+    help:
+      en_US: Supply a key with interpretation access. If blank, Translate audio uses the TTS key.
+      zh_Hans: 请填写已开通同传权限的项目 Key。留空时，翻译语音会使用 TTS Key。
+    url: https://doc.vuilabs.cn/api-reference/realtime-interpretation/
 tools:
   - tools/generate_speech.yaml
+  - tools/translate_audio.yaml
 extra:
   python:
     source: providers/luna_tts.py
