@@ -1,0 +1,28 @@
+identity:
+  author: vuilabsai
+  name: luna_tts
+  label:
+    en_US: Luna-TTS by VUI Labs
+    zh_Hans: 宇生月伴 Luna-TTS
+  description:
+    en_US: Convert text to WAV audio using Luna-TTS 1.5 system voices.
+    zh_Hans: 使用 Luna-TTS 1.5 系统音色将文本转换为 WAV 音频。
+  icon: icon.svg
+  tags:
+    - productivity
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: VUI Labs China API key
+      zh_Hans: 宇生月伴中国区 API Key
+    help:
+      en_US: Use a China-region project key. Dify checks it with a brief synthesis request that can consume API credits.
+      zh_Hans: 请使用中国区项目密钥。保存时 Dify 会发起一次短文本合成验证，可能消耗 API 额度。
+    url: https://doc.vuilabs.cn/guides/quickstart/
+tools:
+  - tools/generate_speech.yaml
+extra:
+  python:
+    source: providers/luna_tts.py

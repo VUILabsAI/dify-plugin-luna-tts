@@ -1,0 +1,37 @@
+identity:
+  name: generate_speech
+  author: vuilabsai
+  label:
+    en_US: Generate speech
+    zh_Hans: 生成语音
+description:
+  human:
+    en_US: Generate a WAV file from text using a Luna-TTS 1.5 system voice.
+    zh_Hans: 使用 Luna-TTS 1.5 系统音色，将文本生成 WAV 文件。
+  llm: Convert text to a WAV audio file using a Luna-TTS 1.5 system voice.
+parameters:
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Text
+      zh_Hans: 文本
+    human_description:
+      en_US: Text to read, up to 500 weighted characters. CJK letters count as two.
+      zh_Hans: 要朗读的文本，最多 500 个加权字符。中日韩文字通常按两个字符计算。
+    llm_description: The exact text to read aloud, up to 500 weighted characters.
+    form: llm
+  - name: voice_id
+    type: dynamic-select
+    required: true
+    label:
+      en_US: System voice
+      zh_Hans: 系统音色
+    human_description:
+      en_US: Select a system voice for the language of your text.
+      zh_Hans: 选择适合输入文本语言的系统音色。
+    llm_description: Luna-TTS 1.5 system voice selected by the workspace user.
+    form: form
+extra:
+  python:
+    source: tools/generate_speech.py

@@ -1,0 +1,33 @@
+version: 0.0.1
+type: plugin
+author: vuilabsai
+name: luna_tts
+label:
+  en_US: Luna-TTS by VUI Labs
+  zh_Hans: 宇生月伴 Luna-TTS
+description:
+  en_US: Generate speech from workflow text with Luna-TTS 1.5 and a VUI Labs system voice.
+  zh_Hans: 使用 Luna-TTS 1.5 和宇生月伴系统音色，将工作流中的文本转换成语音。
+icon: icon.svg
+created_at: "2026-12-02T00:00:00+08:00"
+repo: https://github.com/VUILabsAI/dify-plugin-luna-tts
+contact: api@vuilabs.cn
+privacy: PRIVACY.md
+network:
+  domains:
+    - api.vuilabs.cn
+resource:
+  memory: 134217728
+plugins:
+  tools:
+    - providers/luna_tts.yaml
+meta:
+  version: 0.0.2
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.16.1
