@@ -1,4 +1,4 @@
-version: 0.0.2
+version: 0.0.3
 type: plugin
 author: vuilabsai
 name: luna_tts
@@ -8,7 +8,7 @@ label:
 description:
   en_US: Generate speech with Luna-TTS 1.5 and translate audio with Luna Translator.
   zh_Hans: 使用 Luna-TTS 1.5 生成语音，或使用 Luna Translator 翻译录音。
-icon: icon.svg
+icon: icon.png
 created_at: "2026-12-02T00:00:00+08:00"
 repo: https://github.com/VUILabsAI/dify-plugin-luna-tts
 contact: api@vuilabs.cn

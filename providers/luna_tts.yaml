@@ -7,7 +7,7 @@ identity:
   description:
     en_US: Generate speech using Luna-TTS 1.5 or translate recordings using Luna Translator.
     zh_Hans: 使用 Luna-TTS 1.5 生成语音，或使用 Luna Translator 翻译录音。
-  icon: icon.svg
+  icon: icon.png
   tags:
     - productivity
 credentials_for_provider:
