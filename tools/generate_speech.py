@@ -32,7 +32,7 @@ class GenerateSpeechTool(Tool):
         if voice_id not in list_system_voices():
             raise LunaAPIError("The selected system voice is unavailable. Refresh the voice options.")
 
-        audio = synthesize(api_key, speech_text, voice_id)
+        audio = synthesize(api_key, speech_text, voice_id, from_workflow=True)
         yield self.create_blob_message(
             blob=audio,
             meta={"mime_type": "audio/wav", "filename": "luna-tts.wav"},
