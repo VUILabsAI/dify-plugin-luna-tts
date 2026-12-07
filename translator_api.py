@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from websockets.exceptions import InvalidStatus, WebSocketException
 from websockets.sync.client import ClientConnection, connect
 
-from luna_api import LunaAPIError, get_json, require_api_key
+from luna_api import DIFY_CHANNEL_HEADERS, LunaAPIError, get_json, require_api_key
 
 SOURCE_LANGUAGES = frozenset("zh en ja ko pt de fr ru es it ms yue id th".split())
 TARGET_LANGUAGES = SOURCE_LANGUAGES | frozenset("ar vi ur tr sw".split())
@@ -114,7 +114,7 @@ def translate(api_key: str, pcm: bytes, source: str, target: str, voice: str | N
     try:
         with connect(
             TRANSLATOR_ENDPOINT,
-            additional_headers={"X-API-Key": api_key},
+            additional_headers={"X-API-Key": api_key, **DIFY_CHANNEL_HEADERS},
             open_timeout=8,
             close_timeout=1,
             ping_timeout=None,

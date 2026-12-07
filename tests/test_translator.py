@@ -84,6 +84,10 @@ class TranslatorTests(unittest.TestCase):
         with patch("translator_api.connect", return_value=nullcontext(socket)) as connect:
             result = translate("test-key", b"\0\0" * 2, "zh", "en", "michael")
         self.assertEqual(connect.call_args.args[0], "wss://api.vuilabs.cn/v1/interpret/stream")
+        self.assertEqual(
+            connect.call_args.kwargs["additional_headers"],
+            {"X-API-Key": "test-key", "X-VUI-Client-Channel": "dify"},
+        )
         self.assertEqual(json.loads(socket.sent[0])["voice_mode"], "preset")
         self.assertEqual(json.loads(socket.sent[-1])["action"], "finish")
         self.assertEqual(result.text, "Hello\nworld")

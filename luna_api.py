@@ -6,6 +6,7 @@ import wave
 import httpx
 
 API_ORIGIN = "https://api.vuilabs.cn"
+DIFY_CHANNEL_HEADERS = {"X-VUI-Client-Channel": "dify"}
 MODEL_ID = "luna-tts-1.5"
 DEFAULT_VOICE_ID = "qinyao"
 TEXT_LIMIT = 500
@@ -111,13 +112,16 @@ def get_json(path: str, *, params: dict, api_key: str | None = None) -> dict:
     return _parse_json(content)
 
 
-def synthesize(api_key: str, speech_text: str, voice_id: str) -> bytes:
+def synthesize(api_key: str, speech_text: str, voice_id: str, *, from_workflow: bool = False) -> bytes:
+    headers = {"X-API-Key": api_key}
+    if from_workflow:
+        headers.update(DIFY_CHANNEL_HEADERS)
     content_type, content = _request(
         "POST",
         API_ORIGIN + "/v1/text-to-speech",
         timeout=45,
         allow_wav=True,
-        headers={"X-API-Key": api_key},
+        headers=headers,
         json={
             "model_id": MODEL_ID,
             "voice_id": voice_id,

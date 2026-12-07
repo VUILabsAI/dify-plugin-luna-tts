@@ -6,4 +6,6 @@ The plugin does not maintain a database or write the key, synthesis text, or aud
 
 For translation, the plugin reads the audio file from Dify's signed file service and sends the audio samples, language choices, and optional preset voice to the VUI Labs China interpretation endpoint over WSS. The interpretation API key is sent to the VUI Labs catalog request and WebSocket handshake only. The plugin returns translated text, optional synthesized WAV, audio status, and request ID to Dify. Use audio you have permission to process. The tool uses preset voices for translated speech.
 
+Speech generation and translation workflow requests include the same fixed `dify` channel label so VUI Labs can count usage by tool. Credential checks and voice catalog requests omit this label.
+
 VUI Labs processes the request to generate the speech. Service-side data handling is described in the [VUI Labs privacy policy](https://vuilabs.cn/privacy). For questions about this integration, contact [api@vuilabs.cn](mailto:api@vuilabs.cn).

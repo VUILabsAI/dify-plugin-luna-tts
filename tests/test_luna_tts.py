@@ -67,9 +67,11 @@ class LunaTTSTest(unittest.TestCase):
 
         def handler(request):
             if request.method == "GET":
+                self.assertNotIn("x-vui-client-channel", request.headers)
                 return catalog_response()
             self.assertEqual(request.url.path, "/v1/text-to-speech")
             self.assertEqual(request.headers["x-api-key"], "test-key")
+            self.assertEqual(request.headers["x-vui-client-channel"], "dify")
             self.assertEqual(
                 json.loads(request.content),
                 {
@@ -89,11 +91,13 @@ class LunaTTSTest(unittest.TestCase):
         self.assertEqual(message.meta, {"mime_type": "audio/wav", "filename": "luna-tts.wav"})
 
     def test_credential_check_handles_http_200_auth_error(self):
-        self.set_transport(
-            lambda request: httpx.Response(
+        def handler(request):
+            self.assertNotIn("x-vui-client-channel", request.headers)
+            return httpx.Response(
                 200, json={"succeed": False, "error_code": 10003, "error_message": "suppressed"}
             )
-        )
+
+        self.set_transport(handler)
         with self.assertRaisesRegex(ToolProviderCredentialValidationError, "invalid or not authorized"):
             LunaTTSProvider().validate_credentials({"api_key": "test-key"})
 
